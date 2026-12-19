@@ -1,0 +1,5 @@
+# Extra libraries ONLY for scripts/model_comparison.py (not needed for serving, CI or the API image).
+-r requirements-train.txt
+xgboost==3.4.1
+catboost==1.2.10
+shap==0.54.1

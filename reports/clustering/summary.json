@@ -1,0 +1,6 @@
+{
+  "chosen_k": 4,
+  "silhouette_at_k": 0.11570439357547961,
+  "seed_stability_ari_min": 0.5333858810876709,
+  "base_churn_rate": 0.2038
+}

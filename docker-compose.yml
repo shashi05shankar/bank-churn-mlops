@@ -1,0 +1,33 @@
+# docker compose up -d --build            -> API only
+# docker compose --profile mlflow up -d   -> API + MLflow tracking UI (optional, UNVERIFIED here)
+services:
+  api:
+    build: .
+    image: churn-api:${IMAGE_TAG:-local}
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"   # loopback only; put a reverse proxy / firewall rule in front to expose it
+    environment:
+      CHURN_MAX_BATCH: ${CHURN_MAX_BATCH:-1000}
+    volumes:
+      - churn_logs:/app/logs
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+  mlflow:
+    profiles: ["mlflow"]
+    build:
+      context: .
+      dockerfile: Dockerfile.mlflow
+    ports:
+      - "127.0.0.1:${MLFLOW_PORT:-5000}:5000"
+    volumes:
+      - mlflow_data:/mlflow
+    restart: unless-stopped
+
+volumes:
+  churn_logs:
+  mlflow_data:

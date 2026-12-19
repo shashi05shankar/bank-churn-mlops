@@ -1,0 +1,65 @@
+name: CD (production server)
+
+# Manual, approval-gated deployment of an image that a SUCCESSFUL CI run already built and
+# smoke-tested. Nothing is built or trained here, so what is deployed is exactly what was tested.
+#
+# One-time setup (repository Settings):
+#   Environments -> "production-server" -> add required reviewers
+#   Secrets (environment-scoped): DEPLOY_SSH_KEY (private key), DEPLOY_KNOWN_HOSTS (output of ssh-keyscan)
+#   Variables: DEPLOY_HOST, DEPLOY_USER, DEPLOY_PORT (default 22), DEPLOY_DIR (default ~/churn-api)
+on:
+  workflow_dispatch:
+    inputs:
+      ci_run_id:
+        description: "ID of the successful CI run whose image to deploy"
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production-server # approval required here
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the CI run succeeded on this repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          result=$(gh run view "${{ inputs.ci_run_id }}" --repo "${{ github.repository }}" --json conclusion,workflowName,headSha -q '.workflowName + " " + .conclusion + " " + .headSha')
+          echo "$result"
+          case "$result" in "CI success "*) ;; *) echo "CI run is not a successful CI run"; exit 1;; esac
+          echo "SHA=${result##* }" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          name: docker-image
+          run-id: ${{ inputs.ci_run_id }}
+          github-token: ${{ github.token }}
+      - name: Configure SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          echo "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+      - name: Copy image and deploy files
+        env:
+          HOST: ${{ vars.DEPLOY_HOST }}
+          USER_: ${{ vars.DEPLOY_USER }}
+          PORT: ${{ vars.DEPLOY_PORT || '22' }}
+          DIR: ${{ vars.DEPLOY_DIR || '~/churn-api' }}
+        run: |
+          SSH="ssh -i ~/.ssh/id_deploy -p $PORT -o StrictHostKeyChecking=yes"
+          $SSH "$USER_@$HOST" "mkdir -p $DIR"
+          scp -i ~/.ssh/id_deploy -P "$PORT" docker-compose.yml scripts/deploy_server.sh "$USER_@$HOST:$DIR/"
+          scp -i ~/.ssh/id_deploy -P "$PORT" "churn-api-${SHA}.tar.gz" "$USER_@$HOST:$DIR/"
+          $SSH "$USER_@$HOST" "cd $DIR && gunzip -c churn-api-${SHA}.tar.gz | docker load && rm churn-api-${SHA}.tar.gz && bash deploy_server.sh ${SHA} $DIR"
+      - name: Smoke test through an SSH tunnel
+        env:
+          HOST: ${{ vars.DEPLOY_HOST }}
+          USER_: ${{ vars.DEPLOY_USER }}
+          PORT: ${{ vars.DEPLOY_PORT || '22' }}
+        run: |
+          ssh -i ~/.ssh/id_deploy -p "$PORT" -f -N -L 18000:127.0.0.1:8000 "$USER_@$HOST"
+          python3 scripts/smoke_test.py --base-url http://127.0.0.1:18000

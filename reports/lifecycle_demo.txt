@@ -1,0 +1,36 @@
+2026/12/17 12:44:16 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2026/12/17 12:44:17 INFO mlflow.store.db.utils: Updating database tables
+=== 1. Train v1 (threshold chosen from out-of-fold predictions), register, gate, promote
+   [PASS] data_validation_passed: passed  (required == passed)
+   [PASS] cv_roc_auc: 0.7633  (required >= 0.74)
+   [PASS] cv_average_precision: 0.4642  (required >= 0.44)
+   [PASS] oof_recall_at_threshold: 0.5933  (required >= 0.5)
+   [PASS] oof_precision_at_threshold: 0.4206  (required >= 0.35)
+   [PASS] threshold_stored_with_version: 0.25  (required tag present)
+   [PASS] not_worse_than_champion_cv_ap: None  (required no different champion to compare with)
+   [PASS] registry_inference_reproducible: max|diff|=0.00e+00  (required < 1e-9)
+   champion = v1  threshold=0.25
+=== 2. Train v2 with the notebook's fixed threshold 0.25, promote it
+   [PASS] data_validation_passed: passed  (required == passed)
+   [PASS] cv_roc_auc: 0.7633  (required >= 0.74)
+   [PASS] cv_average_precision: 0.4642  (required >= 0.44)
+   [PASS] oof_recall_at_threshold: 0.5933  (required >= 0.5)
+   [PASS] oof_precision_at_threshold: 0.4206  (required >= 0.35)
+   [PASS] threshold_stored_with_version: 0.25  (required tag present)
+   [PASS] not_worse_than_champion_cv_ap: 0.4642  (required >= champion v1 AP 0.4642 - 0.005)
+   [PASS] registry_inference_reproducible: max|diff|=0.00e+00  (required < 1e-9)
+   champion = v2
+=== 3. Roll back to the previous champion
+   {"rolled_back_from": "2", "champion_now": "1"}
+   champion = v1 (bundle re-exported to D:\Projects\project_mlops\models\champion)
+=== 4. A bad candidate (labels shuffled = corrupted training data) must be rejected
+   [PASS] data_validation_passed: passed  (required == passed)
+   [FAIL] cv_roc_auc: 0.5004  (required >= 0.74)
+   [FAIL] cv_average_precision: 0.2065  (required >= 0.44)
+   [PASS] oof_recall_at_threshold: 0.9982  (required >= 0.5)
+   [FAIL] oof_precision_at_threshold: 0.2042  (required >= 0.35)
+   [PASS] threshold_stored_with_version: 0.16  (required tag present)
+   [FAIL] head_to_head_vs_champion_on_common_data: None  (required tag head_to_head_vs_champion == passed)
+   [PASS] registry_inference_reproducible: max|diff|=0.00e+00  (required < 1e-9)
+   REFUSED: version 3 failed checks: ['cv_roc_auc', 'cv_average_precision', 'oof_precision_at_threshold', 'head_to_head_vs_champion_on_common_data']
+   champion is still v1

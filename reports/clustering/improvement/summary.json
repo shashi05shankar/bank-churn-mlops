@@ -1,0 +1,5 @@
+{
+  "best_unsupervised_by_common_silhouette": "D Gaussian mixture",
+  "best_common_silhouette": 0.40967926999556026,
+  "best_own_space_silhouette": 0.40967926999556026
+}

@@ -1,0 +1,8 @@
+method,sil_continuous_only
+A baseline K-Means (13 cols),0.018
+B K-Means behavioural (4 cols),0.011
+C K-Means engineered,-0.024
+D Gaussian mixture,-0.019
+E Ward hierarchical,-0.021
+F Gower + average-linkage,-0.011
+G SUPERVISED tree segments (uses churn),0.114

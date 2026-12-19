@@ -1,0 +1,7 @@
+# allow-list: nothing enters the build context unless listed below
+*
+!requirements.txt
+!src/churn/**
+!models/champion/**
+**/__pycache__
+**/*.pyc

@@ -1,0 +1,31 @@
+[project]
+name = "bank-churn-mlops"
+version = "1.0.0"
+description = "Bank customer churn prediction: Logistic Regression pipeline, MLflow registry, FastAPI, monitoring."
+readme = "README.md"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["venv", "mlflow", "EDA"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["E402"]
+"flows/*" = ["E402"]
+"src/churn/tracking.py" = ["E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra -q"
+filterwarnings = [
+  "ignore::DeprecationWarning",
+  "ignore::UserWarning:mlflow",
+  "ignore::FutureWarning",
+]
+markers = ["slow: trains models / uses MLflow (tens of seconds)"]

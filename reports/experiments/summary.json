@@ -1,0 +1,40 @@
+{
+  "gridsearch_vs_baseline": {
+    "best_params": {
+      "C": 10,
+      "class_weight": null,
+      "penalty": "l1"
+    },
+    "best_cv_ap_gridsearch": 0.4644079823989964,
+    "baseline_cv_ap": 0.46417082384035496,
+    "ap_gain_mean": 0.00023715855864144819,
+    "ap_gain_fold_std": 0.00015478633825405212,
+    "ap_gain_per_fold": [
+      0.00028072622520980417,
+      5.528837335788683e-05,
+      0.00020132559391933258,
+      0.00017520490673095246,
+      0.0004732476939892649
+    ],
+    "baseline_cv_ap_std": 0.020162357420690422,
+    "practical_margin": 0.005,
+    "interpretation": "negligible: |mean AP gain| < 0.005 (and far below the fold-to-fold AP std of the baseline)"
+  },
+  "baseline_at_threshold_0.25": {
+    "threshold": 0.25,
+    "n": 2000,
+    "prevalence": 0.204,
+    "accuracy": 0.756,
+    "precision": 0.43127147766323026,
+    "recall": 0.6151960784313726,
+    "f1": 0.5070707070707071,
+    "balanced_accuracy": 0.7036407527835256,
+    "roc_auc": 0.7788452064242782,
+    "average_precision": 0.48963357095604965,
+    "pr_auc_trapezoid": 0.4884586446946977,
+    "tn": 1261,
+    "fp": 331,
+    "fn": 157,
+    "tp": 251
+  }
+}

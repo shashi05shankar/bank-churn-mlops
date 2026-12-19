@@ -1,0 +1,23 @@
+# environments and secrets
+venv/
+.venv/
+.env
+*.pem
+*.key
+id_rsa*
+
+# generated at runtime
+mlflow/
+mlruns/
+mlartifacts/
+logs/
+models/champion/
+models/*.pkl
+reports/flows/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+reports/junit.xml
+reports/model_comparison/cache/

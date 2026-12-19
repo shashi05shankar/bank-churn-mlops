@@ -1,0 +1,177 @@
+{
+  "label": "no_drift",
+  "n_reference": 8000,
+  "n_current": 500,
+  "schema": {
+    "missing_columns": [],
+    "extra_columns": [],
+    "constraint_violations": []
+  },
+  "missing_fraction": {
+    "Age": 0.0,
+    "CreditScore": 0.0,
+    "Tenure": 0.0,
+    "Balance": 0.0,
+    "EstimatedSalary": 0.0,
+    "NumOfProducts": 0.0,
+    "HasCrCard": 0.0,
+    "IsActiveMember": 0.0,
+    "Geography": 0.0,
+    "Gender": 0.0
+  },
+  "features": {
+    "Age": {
+      "type": "numeric",
+      "psi": 0.0156,
+      "ks_statistic": 0.0563,
+      "ks_pvalue": 0.09841580745540841,
+      "ks_significant": false,
+      "ref_mean": 38.9274,
+      "cur_mean": 39.904,
+      "status": "ok"
+    },
+    "CreditScore": {
+      "type": "numeric",
+      "psi": 0.0199,
+      "ks_statistic": 0.0354,
+      "ks_pvalue": 0.5869216630265696,
+      "ks_significant": false,
+      "ref_mean": 650.6487,
+      "cur_mean": 652.834,
+      "status": "ok"
+    },
+    "Tenure": {
+      "type": "numeric",
+      "psi": 0.0181,
+      "ks_statistic": 0.024,
+      "ks_pvalue": 0.9438778921786863,
+      "ks_significant": false,
+      "ref_mean": 5.0088,
+      "cur_mean": 5.004,
+      "status": "ok"
+    },
+    "Balance": {
+      "type": "numeric",
+      "psi": 0.013,
+      "ks_statistic": 0.0554,
+      "ks_pvalue": 0.10795150814433656,
+      "ks_significant": false,
+      "ref_mean": 76444.6747,
+      "cur_mean": 79176.2543,
+      "status": "ok"
+    },
+    "EstimatedSalary": {
+      "type": "numeric",
+      "psi": 0.0096,
+      "ks_statistic": 0.0386,
+      "ks_pvalue": 0.47362850672719486,
+      "ks_significant": false,
+      "ref_mean": 99519.5016,
+      "cur_mean": 103175.5288,
+      "status": "ok"
+    },
+    "NumOfProducts": {
+      "type": "numeric",
+      "psi": 0.004,
+      "ks_statistic": 0.0318,
+      "ks_pvalue": 0.7189511662580872,
+      "ks_significant": false,
+      "ref_mean": 1.5303,
+      "cur_mean": 1.496,
+      "status": "ok"
+    },
+    "HasCrCard": {
+      "type": "numeric",
+      "psi": 0.001,
+      "ks_statistic": 0.0145,
+      "ks_pvalue": 0.9999510274933429,
+      "ks_significant": false,
+      "ref_mean": 0.7075,
+      "cur_mean": 0.722,
+      "status": "ok"
+    },
+    "IsActiveMember": {
+      "type": "numeric",
+      "psi": 0.0018,
+      "ks_statistic": 0.0214,
+      "ks_pvalue": 0.9798990829620549,
+      "ks_significant": false,
+      "ref_mean": 0.5166,
+      "cur_mean": 0.538,
+      "status": "ok"
+    },
+    "Geography": {
+      "type": "categorical",
+      "psi": 0.0013,
+      "chi2": 0.617,
+      "chi2_pvalue": 0.7343950576083047,
+      "ref_share": {
+        "France": 0.5004,
+        "Germany": 0.2512,
+        "Spain": 0.2484
+      },
+      "cur_share": {
+        "France": 0.484,
+        "Germany": 0.254,
+        "Spain": 0.262
+      },
+      "unseen_categories": [],
+      "status": "ok"
+    },
+    "Gender": {
+      "type": "categorical",
+      "psi": 0.0002,
+      "chi2": 0.076,
+      "chi2_pvalue": 0.7831605861670473,
+      "ref_share": {
+        "Female": 0.4514,
+        "Male": 0.5486
+      },
+      "cur_share": {
+        "Female": 0.444,
+        "Male": 0.556
+      },
+      "unseen_categories": [],
+      "status": "ok"
+    }
+  },
+  "prediction_drift": {
+    "type": "prediction",
+    "psi": 0.0068,
+    "ks_statistic": 0.0377,
+    "ks_pvalue": 0.5031615302998799,
+    "ks_significant": false,
+    "ref_mean": 0.2038,
+    "cur_mean": 0.214,
+    "status": "ok",
+    "ref_predicted_churn_rate": 0.2851,
+    "cur_predicted_churn_rate": 0.308
+  },
+  "actual_churn_rate": 0.228,
+  "performance": {
+    "threshold": 0.25,
+    "n": 500,
+    "prevalence": 0.228,
+    "accuracy": 0.74,
+    "precision": 0.4481,
+    "recall": 0.6053,
+    "f1": 0.5149,
+    "balanced_accuracy": 0.6925,
+    "roc_auc": 0.7722,
+    "average_precision": 0.4816,
+    "pr_auc_trapezoid": 0.4767,
+    "tn": 301,
+    "fp": 85,
+    "fn": 45,
+    "tp": 69
+  },
+  "performance_drop_vs_reference": {
+    "roc_auc": -0.009,
+    "recall": -0.012,
+    "precision": -0.0274
+  },
+  "alerts": [],
+  "warnings": [],
+  "status": "ok",
+  "model_version": "ChurnModel/v1"
+}

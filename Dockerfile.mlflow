@@ -1,0 +1,10 @@
+# Optional MLflow tracking server with persistent SQLite + artifact volume (/mlflow).
+FROM python:3.14-slim
+RUN pip install --no-cache-dir mlflow==3.18.1 \
+    && useradd --system --uid 10002 --create-home mlflow \
+    && mkdir -p /mlflow && chown mlflow /mlflow
+USER mlflow
+EXPOSE 5000
+CMD ["mlflow", "server", "--host", "0.0.0.0", "--port", "5000", \
+     "--backend-store-uri", "sqlite:////mlflow/mlflow.db", \
+     "--default-artifact-root", "/mlflow/artifacts"]

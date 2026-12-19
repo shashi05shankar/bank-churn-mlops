@@ -1,0 +1,31 @@
+H1/H2: hand-made features, 5-fold CV on TRAIN (same folds as the cluster test)
+                       roc_auc      ap  dAP_vs_base folds_better
+variant                                                         
+baseline                0.7633  0.4642       0.0000          0/5
++ BalanceIsZero flag    0.7630  0.4640      -0.0002          4/5
++ Age x Inactive term   0.7760  0.5379       0.0737          5/5
++ both                  0.7755  0.5374       0.0732          5/5
+
+K=2 cluster vs Balance==0 (TRAIN rows)
+Balance==0  False  True 
+cluster                 
+0            4742      0
+1             372   2886
+
+Churn rate by Balance==0 (TRAIN)
+         size   mean
+Balance             
+False    5114  0.242
+True     2886  0.135
+
+H2/H3: per-segment (TEST) Age spread and Logistic Regression vs HistGradientBoosting (descriptive only)
+           n  age_sd  age_churn_corr  lr_auc  gb_auc  lr_ap  gb_ap
+cluster                                                           
+0        714   6.959           0.365   0.792   0.804  0.531  0.553
+1        650   7.220           0.235   0.754   0.886  0.387  0.594
+2        398   7.634           0.391   0.683   0.869  0.358  0.766
+3        238   7.557          -0.256   0.696   0.878  0.630  0.848
+
+overall TEST ROC-AUC: {'lr_auc': 0.7788452064242782, 'gb_auc': 0.8677378928958518}baseline                       CV ROC-AUC 0.7633  CV AP 0.4642
+NumOfProducts as categories    CV ROC-AUC 0.8284  CV AP 0.6144
+dAP per fold [0.1604 0.1616 0.1729 0.1155 0.1407]

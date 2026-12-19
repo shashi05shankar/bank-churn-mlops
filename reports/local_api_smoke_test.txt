@@ -1,0 +1,17 @@
+﻿PASS  GET /health (123 ms)
+PASS  GET /ready 
+PASS  GET /model-info version=ChurnModel/v1 threshold=0.25
+PASS  GET /docs (Swagger) 
+PASS  POST /predict customer 0 p=0.1200 class=0 (158 ms)
+PASS  POST /predict customer 1 p=0.7769 class=1 (169 ms)
+PASS  POST /predict customer 2 p=0.0275 class=0 (157 ms)
+PASS  customers get different scores 
+PASS  threshold matches /model-info 
+PASS  POST /predict-batch equals single predictions (136 ms)
+PASS  invalid request rejected (unknown Geography) status=422
+PASS  invalid request rejected (Age below 18) status=422
+PASS  invalid request rejected (missing field) status=422
+PASS  empty batch rejected 
+PASS  GET /stats p95=45.28 ms errors=0.3077
+
+ALL CHECKS PASSED

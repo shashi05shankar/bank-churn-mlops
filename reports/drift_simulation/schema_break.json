@@ -1,0 +1,154 @@
+{
+  "label": "schema_break",
+  "n_reference": 8000,
+  "n_current": 500,
+  "schema": {
+    "missing_columns": [],
+    "extra_columns": [],
+    "constraint_violations": [
+      "Balance: 25 missing values",
+      "Geography: unknown categories ['Italy']; allowed ['France', 'Germany', 'Spain']",
+      "Age: 5 values above 100"
+    ]
+  },
+  "missing_fraction": {
+    "Age": 0.0,
+    "CreditScore": 0.0,
+    "Tenure": 0.0,
+    "Balance": 0.05,
+    "EstimatedSalary": 0.0,
+    "NumOfProducts": 0.0,
+    "HasCrCard": 0.0,
+    "IsActiveMember": 0.0,
+    "Geography": 0.0,
+    "Gender": 0.0
+  },
+  "features": {
+    "Age": {
+      "type": "numeric",
+      "psi": 0.0096,
+      "ks_statistic": 0.0281,
+      "ks_pvalue": 0.8414474268148276,
+      "ks_significant": false,
+      "ref_mean": 38.9274,
+      "cur_mean": 40.396,
+      "status": "ok"
+    },
+    "CreditScore": {
+      "type": "numeric",
+      "psi": 0.0231,
+      "ks_statistic": 0.0413,
+      "ks_pvalue": 0.3906315440184707,
+      "ks_significant": false,
+      "ref_mean": 650.6487,
+      "cur_mean": 646.798,
+      "status": "ok"
+    },
+    "Tenure": {
+      "type": "numeric",
+      "psi": 0.0107,
+      "ks_statistic": 0.0207,
+      "ks_pvalue": 0.9852167406116477,
+      "ks_significant": false,
+      "ref_mean": 5.0088,
+      "cur_mean": 5.02,
+      "status": "ok"
+    },
+    "Balance": {
+      "type": "numeric",
+      "psi": 0.0155,
+      "ks_statistic": 0.0597,
+      "ks_pvalue": 0.07868023313359737,
+      "ks_significant": false,
+      "ref_mean": 76444.6747,
+      "cur_mean": 70443.7293,
+      "status": "ok"
+    },
+    "EstimatedSalary": {
+      "type": "numeric",
+      "psi": 0.0311,
+      "ks_statistic": 0.0444,
+      "ks_pvalue": 0.30431996003330386,
+      "ks_significant": false,
+      "ref_mean": 99519.5016,
+      "cur_mean": 102742.2692,
+      "status": "ok"
+    },
+    "NumOfProducts": {
+      "type": "numeric",
+      "psi": 0.0013,
+      "ks_statistic": 0.0182,
+      "ks_pvalue": 0.9969473896672194,
+      "ks_significant": false,
+      "ref_mean": 1.5303,
+      "cur_mean": 1.552,
+      "status": "ok"
+    },
+    "HasCrCard": {
+      "type": "numeric",
+      "psi": 0.0036,
+      "ks_statistic": 0.0275,
+      "ks_pvalue": 0.8601218874209555,
+      "ks_significant": false,
+      "ref_mean": 0.7075,
+      "cur_mean": 0.68,
+      "status": "ok"
+    },
+    "IsActiveMember": {
+      "type": "numeric",
+      "psi": 0.0066,
+      "ks_statistic": 0.0406,
+      "ks_pvalue": 0.4095690454191813,
+      "ks_significant": false,
+      "ref_mean": 0.5166,
+      "cur_mean": 0.476,
+      "status": "ok"
+    },
+    "Geography": {
+      "type": "categorical",
+      "psi": 0.7046,
+      "chi2": 806.33,
+      "chi2_pvalue": 1.8344344720547796e-174,
+      "ref_share": {
+        "France": 0.5004,
+        "Germany": 0.2512,
+        "Italy": 0.0,
+        "Spain": 0.2484
+      },
+      "cur_share": {
+        "France": 0.478,
+        "Germany": 0.218,
+        "Italy": 0.1,
+        "Spain": 0.204
+      },
+      "unseen_categories": [
+        "Italy"
+      ],
+      "status": "alert"
+    },
+    "Gender": {
+      "type": "categorical",
+      "psi": 0.0029,
+      "chi2": 1.241,
+      "chi2_pvalue": 0.2652783593107987,
+      "ref_share": {
+        "Female": 0.4514,
+        "Male": 0.5486
+      },
+      "cur_share": {
+        "Female": 0.478,
+        "Male": 0.522
+      },
+      "unseen_categories": [],
+      "status": "ok"
+    }
+  },
+  "alerts": [
+    "schema: Balance: 25 missing values; Geography: unknown categories ['Italy']; allowed ['France', 'Germany', 'Spain']; Age: 5 values above 100",
+    "missing values: Balance 5.0%",
+    "feature drift: Geography PSI=0.7046 unseen=['Italy']"
+  ],
+  "warnings": [],
+  "status": "alert",
+  "model_version": "ChurnModel/v1"
+}
